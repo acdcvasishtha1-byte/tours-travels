@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yoursite Tours & Travels | Booking + LocalStorage</title>
+    <!-- Tailwind via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        html { scroll-behavior: smooth; }
+        .hero-overlay { background: rgba(0, 0, 0, 0.35); }
+        .gallery-img { transition: transform 0.3s ease, box-shadow 0.3s ease; }
+        .gallery-img:hover { transform: scale(1.02); box-shadow: 0 20px 25px -5px rgba(0,0,0,0.3); }
+        /* modal animation */
+        .modal-enter {
+            animation: fadeSlideIn 0.3s ease-out;
+        }
+        @keyframes fadeSlideIn {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="font-sans antialiased text-gray-800">
+
+<!-- ==================== HEADER ==================== -->
+<header class="bg-gradient-to-r from-indigo-900 via-purple-900 to-pink-800 text-white py-6 shadow-xl">
+    <div class="container mx-auto px-5 flex flex-col items-center md:flex-row md:justify-between">
+        <div class="text-center md:text-left">
+            <h1 class="text-4xl md:text-5xl font-bold tracking-tight"><i class="fas fa-globe-asia mr-2 text-yellow-300"></i>Yoursite Tours</h1>
+            <p class="text-lg text-yellow-200 italic">Travel Beyond Limits <i class="fas fa-plane-departure ml-1"></i></p>
+        </div>
+        <div class="mt-3 md:mt-0 flex space-x-3 text-sm bg-white/20 backdrop-blur-sm px-4 py-2 rounded-full">
+            <i class="fas fa-phone-alt"></i><span>1234567890</span>
+            <i class="fas fa-envelope ml-2"></i><span>Yoursite@gmail.com</span>
+        </div>
+    </div>
+</header>
+
+<!-- ==================== NAVIGATION ==================== -->
+<nav class="bg-white/90 backdrop-blur-sm sticky top-0 z-50 shadow-md border-b border-gray-200">
+    <div class="container mx-auto px-5 flex flex-wrap justify-center md:justify-start space-x-1 md:space-x-4 py-3">
+        <a href="#" class="px-3 py-2 text-indigo-900 hover:bg-indigo-100 rounded-full transition font-medium"><i class="fas fa-home mr-1"></i>Home</a>
+        <a href="#about" class="px-3 py-2 text-indigo-900 hover:bg-indigo-100 rounded-full transition"><i class="fas fa-users mr-1"></i>About</a>
+        <a href="#services" class="px-3 py-2 text-indigo-900 hover:bg-indigo-100 rounded-full transition"><i class="fas fa-concierge-bell mr-1"></i>Services</a>
+        <a href="#packages" class="px-3 py-2 text-indigo-900 hover:bg-indigo-100 rounded-full transition"><i class="fas fa-tag mr-1"></i>Packages</a>
+        <a href="#gallery" class="px-3 py-2 text-indigo-900 hover:bg-indigo-100 rounded-full transition"><i class="fas fa-camera-retro mr-1"></i>Gallery</a>
+        <a href="#contact" class="px-3 py-2 text-indigo-900 hover:bg-indigo-100 rounded-full transition"><i class="fas fa-address-card mr-1"></i>Contact</a>
+        <!-- New: My Bookings link (shows modal) -->
+        <button id="myBookingsBtn" class="px-3 py-2 text-indigo-900 hover:bg-indigo-100 rounded-full transition"><i class="fas fa-suitcase mr-1"></i>My Bookings</button>
+    </div>
+</nav>
+
+<!-- ==================== HERO with video ==================== -->
+<section class="hero relative h-[80vh] min-h-[500px] overflow-hidden">
+    <video autoplay muted loop class="absolute top-0 left-0 w-full h-full object-cover">
+        <source src="./images/skyb.mp4" type="video/mp4">
+    </video>
+    <div class="hero-overlay absolute inset-0 bg-black/40 flex items-center justify-center">
+        <div class="text-center text-white px-6 max-w-3xl">
+            <h2 class="text-5xl md:text-6xl font-extrabold drop-shadow-2xl mb-4">Explore the Unseen</h2>
+            <p class="text-xl md:text-2xl mb-8 drop-shadow-lg">Adventure · Culture · Comfort · Memories</p>
+            <a href="#packages" class="inline-block bg-yellow-400 text-gray-900 font-bold px-8 py-4 rounded-full shadow-2xl hover:bg-yellow-300 transition transform hover:scale-105"><i class="fas fa-map-marked-alt mr-2"></i>Discover Packages</a>
+        </div>
+    </div>
+</section>
+
+<!-- ==================== ABOUT ==================== -->
+<section id="about" class="py-16 bg-gray-50">
+    <div class="container mx-auto px-5 max-w-4xl">
+        <h2 class="text-4xl font-bold text-center text-indigo-900 mb-4"><i class="fas fa-leaf mr-2 text-green-600"></i>About Us</h2>
+        <div class="w-24 h-1 bg-yellow-500 mx-auto mb-8"></div>
+        <div class="space-y-5 text-lg text-gray-700 leading-relaxed bg-white p-8 rounded-2xl shadow-lg">
+            <p><i class="fas fa-quote-left text-indigo-400 mr-2"></i>Yoursite Tours & Travels is a trusted travel company that provides safe, comfortable and memorable journeys for everyone. Our main goal is to make your travel experience easy, enjoyable and stress-free.</p>
+            <p>We organize family trips, honeymoon packages, school tours, adventure tours and holiday packages across India. Our team carefully plans each trip to ensure comfort, safety and happiness for our customers.</p>
+            <p>We provide affordable packages, best hotel bookings, easy transport facilities and full customer support. Customer satisfaction is our top priority. We believe that traveling is not just visiting places, but creating beautiful memories that last forever.</p>
+            <p class="font-semibold text-indigo-800">Choose Yoursite Tours & Travels and explore the world with confidence, comfort and joy!</p>
+        </div>
+    </div>
+</section>
+
+<!-- ==================== SERVICES ==================== -->
+<section id="services" class="py-16 bg-white">
+    <div class="container mx-auto px-5">
+        <h2 class="text-4xl font-bold text-center text-indigo-900"><i class="fas fa-star mr-2 text-yellow-500"></i>Our Premium Services</h2>
+        <p class="text-center text-gray-600 mt-2 mb-10 max-w-xl mx-auto">We provide complete travel solutions to make your journey smooth and memorable.</p>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div class="bg-indigo-50 p-6 rounded-xl shadow hover:shadow-xl transition border-b-4 border-indigo-200">
+                <i class="fas fa-umbrella-beach text-4xl text-indigo-700 mb-3"></i>
+                <h3 class="text-2xl font-semibold mb-2">🌍 Tour Packages</h3>
+                <p class="text-gray-700">Affordable domestic & international packages. From hill stations to beaches, we plan everything perfectly.</p>
+            </div>
+            <div class="bg-indigo-50 p-6 rounded-xl shadow hover:shadow-xl transition border-b-4 border-indigo-200">
+                <i class="fas fa-hotel text-4xl text-indigo-700 mb-3"></i>
+                <h3 class="text-2xl font-semibold mb-2">🏨 Hotel Booking</h3>
+                <p class="text-gray-700">Best hotels at reasonable prices with comfort & safety. Clean rooms and quality service guaranteed.</p>
+            </div>
+            <div class="bg-indigo-50 p-6 rounded-xl shadow hover:shadow-xl transition border-b-4 border-indigo-200">
+                <i class="fas fa-ticket-alt text-4xl text-indigo-700 mb-3"></i>
+                <h3 class="text-2xl font-semibold mb-2">✈ Flight & Bus</h3>
+                <p class="text-gray-700">Fast & easy ticket booking with best deals. Confirmed tickets and timely support.</p>
+            </div>
+            <div class="bg-indigo-50 p-6 rounded-xl shadow hover:shadow-xl transition border-b-4 border-indigo-200">
+                <i class="fas fa-map-signs text-4xl text-indigo-700 mb-3"></i>
+                <h3 class="text-2xl font-semibold mb-2">🧭 Travel Guide</h3>
+                <p class="text-gray-700">Experienced guides to explore local culture & history. Make your trip enriching.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ==================== TOURS PACKAGES with PROPER BOOKING ==================== -->
+<section id="packages" class="py-16 bg-gray-100">
+    <div class="container mx-auto px-5">
+        <h2 class="text-4xl font-bold text-center text-indigo-900"><i class="fas fa-gem mr-2 text-pink-600"></i>Exclusive Tour Packages</h2>
+        <p class="text-center text-gray-600 mt-2 mb-10">Handcrafted itineraries for unforgettable memories</p>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <!-- package 1: manali -->
+            <div class="bg-white rounded-2xl shadow-lg overflow-hidden hover:scale-[1.02] transition" data-package="Manali Magic" data-price="12499">
+                <img src="./images/manali.jpg" alt="Manali" class="h-56 w-full object-cover" onerror="this.src='https://placehold.co/600x400/1e3a8a/white?text=Manali'">
+                <div class="p-6">
+                    <div class="flex justify-between items-center">
+                        <h3 class="text-2xl font-bold text-gray-800"><i class="fas fa-mountain text-green-600 mr-2"></i>Manali Magic</h3>
+                        <span class="bg-indigo-100 text-indigo-800 px-3 py-1 rounded-full text-sm font-semibold">5D/4N</span>
+                    </div>
+                    <p class="text-gray-600 mt-2">Snow-capped peaks, river rafting, and cozy stays. Includes Solang valley & Rohtang pass.</p>
+                    <div class="mt-4 flex justify-between items-center">
+                        <span class="text-2xl font-bold text-indigo-800">₹12,499</span>
+                        <span class="text-sm line-through text-gray-400">₹18,999</span>
+                        <button class="book-now-btn bg-yellow-400 px-4 py-2 rounded-full font-semibold hover:bg-yellow-300 transition"><i class="fas fa-calendar-check mr-1"></i>book now</button>
+                    </div>
+                </div>
+            </div>
+            <!-- package 2: kerala -->
+            <div class="bg-white rounded-2xl shadow-lg overflow-hidden hover:scale-[1.02] transition" data-package="Kerala Backwaters" data-price="15999">
+                <img src="./images/kerala.jpg" alt="Kerala" class="h-56 w-full object-cover" onerror="this.src='https://placehold.co/600x400/0d9488/white?text=Kerala'">
+                <div class="p-6">
+                    <div class="flex justify-between items-center">
+                        <h3 class="text-2xl font-bold text-gray-800"><i class="fas fa-water text-blue-500 mr-2"></i>Kerala Backwaters</h3>
+                        <span class="bg-indigo-100 text-indigo-800 px-3 py-1 rounded-full text-sm font-semibold">6D/5N</span>
+                    </div>
+                    <p class="text-gray-600 mt-2">Houseboat cruise, lush greenery, Ayurveda spa, and authentic Malabar cuisine.</p>
+                    <div class="mt-4 flex justify-between items-center">
+                        <span class="text-2xl font-bold text-indigo-800">₹15,999</span>
+                        <span class="text-sm line-through text-gray-400">₹21,500</span>
+                        <button class="book-now-btn bg-yellow-400 px-4 py-2 rounded-full font-semibold hover:bg-yellow-300 transition"><i class="fas fa-calendar-check mr-1"></i>book now</button>
+                    </div>
+                </div>
+            </div>
+            <!-- package 3: rajasthan -->
+            <div class="bg-white rounded-2xl shadow-lg overflow-hidden hover:scale-[1.02] transition" data-package="Royal Rajasthan" data-price="21999">
+                <img src="./images/rajsthan.jpg" alt="Rajasthan" class="h-56 w-full object-cover" onerror="this.src='https://placehold.co/600x400/b45309/white?text=Rajasthan'">
+                <div class="p-6">
+                    <div class="flex justify-between items-center">
+                        <h3 class="text-2xl font-bold text-gray-800"><i class="fas fa-archway text-orange-700 mr-2"></i>Royal Rajasthan</h3>
+                        <span class="bg-indigo-100 text-indigo-800 px-3 py-1 rounded-full text-sm font-semibold">7D/6N</span>
+                    </div>
+                    <p class="text-gray-600 mt-2">Jaipur, Jodhpur, Udaipur. Forts, palaces, camel safari and folk dance.</p>
+                    <div class="mt-4 flex justify-between items-center">
+                        <span class="text-2xl font-bold text-indigo-800">₹21,999</span>
+                        <span class="text-sm line-through text-gray-400">₹28,000</span>
+                        <button class="book-now-btn bg-yellow-400 px-4 py-2 rounded-full font-semibold hover:bg-yellow-300 transition"><i class="fas fa-calendar-check mr-1"></i>book now</button>
+                    </div>
+                </div>
+            </div>
+            <!-- package 4: uttar pradesh -->
+            <div class="bg-white rounded-2xl shadow-lg overflow-hidden hover:scale-[1.02] transition" data-package="Spiritual UP" data-price="9499">
+                <img src="./images/Uttar-Pradesh.jpg" alt="Uttar Pradesh" class="h-56 w-full object-cover" onerror="this.src='https://placehold.co/600x400/6b21a8/white?text=UP'">
+                <div class="p-6">
+                    <div class="flex justify-between items-center">
+                        <h3 class="text-2xl font-bold text-gray-800"><i class="fas fa-monument text-yellow-700 mr-2"></i>Spiritual UP</h3>
+                        <span class="bg-indigo-100 text-indigo-800 px-3 py-1 rounded-full text-sm font-semibold">4D/3N</span>
+                    </div>
+                    <p class="text-gray-600 mt-2">Varanasi Ganga aarti, Agra Taj Mahal, Ayodhya & Mathura temple tour.</p>
+                    <div class="mt-4 flex justify-between items-center">
+                        <span class="text-2xl font-bold text-indigo-800">₹9,499</span>
+                        <span class="text-sm line-through text-gray-400">₹13,200</span>
+                        <button class="book-now-btn bg-yellow-400 px-4 py-2 rounded-full font-semibold hover:bg-yellow-300 transition"><i class="fas fa-calendar-check mr-1"></i>book now</button>
+                    </div>
+                </div>
+            </div>
+            <!-- package 5: gujarat -->
+            <div class="bg-white rounded-2xl shadow-lg overflow-hidden hover:scale-[1.02] transition" data-package="Vibrant Gujarat" data-price="17499">
+                <img src="./images/gujarat.jpg" alt="Gujarat" class="h-56 w-full object-cover" onerror="this.src='https://placehold.co/600x400/c2410c/white?text=Gujarat'">
+                <div class="p-6">
+                    <div class="flex justify-between items-center">
+                        <h3 class="text-2xl font-bold text-gray-800"><i class="fas fa-lion text-amber-600 mr-2"></i>Vibrant Gujarat</h3>
+                        <span class="bg-indigo-100 text-indigo-800 px-3 py-1 rounded-full text-sm font-semibold">5D/4N</span>
+                    </div>
+                    <p class="text-gray-600 mt-2">Statue of Unity, Gir forest (lion safari), Rann of Kutch, Somnath temple.</p>
+                    <div class="mt-4 flex justify-between items-center">
+                        <span class="text-2xl font-bold text-indigo-800">₹17,499</span>
+                        <span class="text-sm line-through text-gray-400">₹23,000</span>
+                        <button class="book-now-btn bg-yellow-400 px-4 py-2 rounded-full font-semibold hover:bg-yellow-300 transition"><i class="fas fa-calendar-check mr-1"></i>book now</button>
+                    </div>
+                </div>
+            </div>
+            <!-- package 6: goa special -->
+            <div class="bg-white rounded-2xl shadow-lg overflow-hidden hover:scale-[1.02] transition" data-package="Goa Beaches" data-price="13999">
+                <img src="./images/goa.jpg" alt="Goa" class="h-56 w-full object-cover" onerror="this.src='https://placehold.co/600x400/1e7e8c/white?text=Goa'">
+                <div class="p-6">
+                    <div class="flex justify-between items-center">
+                        <h3 class="text-2xl font-bold text-gray-800"><i class="fas fa-cocktail text-red-500 mr-2"></i>Goa Beaches</h3>
+                        <span class="bg-indigo-100 text-indigo-800 px-3 py-1 rounded-full text-sm font-semibold">4D/3N</span>
+                    </div>
+                    <p class="text-gray-600 mt-2">North & south beaches, water sports, night markets, and Portuguese heritage.</p>
+                    <div class="mt-4 flex justify-between items-center">
+                        <span class="text-2xl font-bold text-indigo-800">₹13,999</span>
+                        <span class="text-sm line-through text-gray-400">₹18,500</span>
+                        <button class="book-now-btn bg-yellow-400 px-4 py-2 rounded-full font-semibold hover:bg-yellow-300 transition"><i class="fas fa-calendar-check mr-1"></i>book now</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ==================== GALLERY ==================== -->
+<section id="gallery" class="py-16 bg-white">
+    <div class="container mx-auto px-5">
+        <h2 class="text-4xl font-bold text-center text-indigo-900"><i class="fas fa-images mr-2 text-purple-600"></i>Travel Gallery</h2>
+        <p class="text-center text-gray-600 mb-10">Moments captured from our happy travellers</p>
+        <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
+            <img src="./images/manali.jpg" alt="Manali" class="gallery-img rounded-2xl shadow-md h-48 w-full object-cover" onerror="this.src='https://placehold.co/400x300/2d3c5e/white?text=Manali'">
+            <img src="./images/kerala.jpg" alt="Kerala" class="gallery-img rounded-2xl shadow-md h-48 w-full object-cover" onerror="this.src='https://placehold.co/400x300/1a7f7a/white?text=Kerala'">
+            <img src="./images/rajsthan.jpg" alt="Rajasthan" class="gallery-img rounded-2xl shadow-md h-48 w-full object-cover" onerror="this.src='https://placehold.co/400x300/b85e00/white?text=Rajasthan'">
+            <img src="./images/Uttar-Pradesh.jpg" alt="UP" class="gallery-img rounded-2xl shadow-md h-48 w-full object-cover" onerror="this.src='https://placehold.co/400x300/4c2882/white?text=UP'">
+            <img src="./images/gujarat.jpg" alt="Gujarat" class="gallery-img rounded-2xl shadow-md h-48 w-full object-cover" onerror="this.src='https://placehold.co/400x300/b3570e/white?text=Gujarat'">
+        </div>
+    </div>
+</section>
+
+<!-- ==================== CONTACT & BOOKING MODAL ==================== -->
+<section id="contact" class="py-16 bg-gray-100">
+    <div class="container mx-auto px-5 max-w-3xl">
+        <h2 class="text-4xl font-bold text-center text-indigo-900"><i class="fas fa-phone-alt mr-2 text-green-600"></i>Contact Us</h2>
+        <div class="w-24 h-1 bg-yellow-500 mx-auto mb-6"></div>
+        <div class="flex flex-col md:flex-row justify-center items-center gap-6 text-lg mb-8">
+            <p class="bg-white px-6 py-3 rounded-full shadow"><i class="fas fa-phone-alt text-indigo-700 mr-2"></i><b>1234567890</b></p>
+            <p class="bg-white px-6 py-3 rounded-full shadow"><i class="fas fa-envelope text-indigo-700 mr-2"></i><b>Yoursite@gmail.com</b></p>
+        </div>
+        <!-- Simple contact form (still works) -->
+        <form id="contactForm" class="bg-white p-8 rounded-2xl shadow-xl">
+            <h3 class="text-2xl font-bold mb-4 text-indigo-800">Quick enquiry</h3>
+            <div class="mb-5">
+                <input type="text" id="contactName" placeholder="Your Name" class="w-full border border-gray-300 rounded-lg px-4 py-3 focus:ring-2 focus:ring-indigo-400 outline-none">
+            </div>
+            <div class="mb-5">
+                <input type="email" id="contactEmail" placeholder="Your Email" class="w-full border border-gray-300 rounded-lg px-4 py-3 focus:ring-2 focus:ring-indigo-400 outline-none">
+            </div>
+            <div class="mb-5">
+                <textarea id="contactMsg" placeholder="Your Message" rows="3" class="w-full border border-gray-300 rounded-lg px-4 py-3 focus:ring-2 focus:ring-indigo-400 outline-none"></textarea>
+            </div>
+            <button type="submit" class="bg-indigo-700 hover:bg-indigo-800 text-white font-bold py-3 px-8 rounded-full shadow-lg transition"><i class="fas fa-paper-plane mr-2"></i>Send Message</button>
+            <p id="contactFeedback" class="mt-3 text-green-700"></p>
+        </form>
+    </div>
+</section>
+
+<!-- ==================== BOOKING MODAL (popup form) ==================== -->
+<div id="bookingModal" class="fixed inset-0 bg-black/60 flex items-center justify-center z-[100] hidden p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-8 shadow-2xl modal-enter relative">
+        <button id="closeModalBtn" class="absolute top-4 right-4 text-gray-500 hover:text-red-600 text-2xl"><i class="fas fa-times-circle"></i></button>
+        <h3 class="text-3xl font-bold text-indigo-900 mb-2"><i class="fas fa-suitcase-rolling mr-2"></i>Book Your Tour</h3>
+        <p id="modalPackageDisplay" class="text-lg text-gray-600 mb-4">Package: <span class="font-semibold" id="selectedPackageName"></span> · ₹<span id="selectedPackagePrice"></span></p>
+        <form id="bookingForm">
+            <input type="hidden" id="bookingPackageName">
+            <input type="hidden" id="bookingPackagePrice">
+            <div class="mb-4">
+                <label class="block text-gray-700 mb-1"><i class="fas fa-user mr-1"></i>Full Name *</label>
+                <input type="text" id="fullName" required class="w-full border border-gray-300 rounded-lg px-4 py-2 focus:ring-2 focus:ring-indigo-400">
+            </div>
+            <div class="mb-4">
+                <label class="block text-gray-700 mb-1"><i class="fas fa-envelope mr-1"></i>Email *</label>
+                <input type="email" id="email" required class="w-full border border-gray-300 rounded-lg px-4 py-2 focus:ring-2 focus:ring-indigo-400">
+            </div>
+            <div class="mb-4">
+                <label class="block text-gray-700 mb-1"><i class="fas fa-phone-alt mr-1"></i>Phone *</label>
+                <input type="tel" id="phone" required class="w-full border border-gray-300 rounded-lg px-4 py-2 focus:ring-2 focus:ring-indigo-400">
+            </div>
+            <div class="mb-4">
+                <label class="block text-gray-700 mb-1"><i class="fas fa-calendar-alt mr-1"></i>Travel Date *</label>
+                <input type="date" id="travelDate" required class="w-full border border-gray-300 rounded-lg px-4 py-2 focus:ring-2 focus:ring-indigo-400">
+            </div>
+            <div class="mb-4">
+                <label class="block text-gray-700 mb-1"><i class="fas fa-users mr-1"></i>Number of travelers *</label>
+                <input type="number" id="travelers" min="1" value="1" required class="w-full border border-gray-300 rounded-lg px-4 py-2 focus:ring-2 focus:ring-indigo-400">
+            </div>
+            <div class="mb-4">
+                <label class="block text-gray-700 mb-1"><i class="fas fa-comment mr-1"></i>Special request (optional)</label>
+                <textarea id="specialRequest" rows="2" class="w-full border border-gray-300 rounded-lg px-4 py-2 focus:ring-2 focus:ring-indigo-400"></textarea>
+            </div>
+            <button type="submit" class="w-full bg-green-600 hover:bg-green-700 text-white font-bold py-3 rounded-full text-lg shadow transition"><i class="fas fa-check-circle mr-2"></i>Confirm Booking</button>
+            <p id="bookingFeedback" class="text-sm mt-2 text-center text-gray-600"></p>
+        </form>
+    </div>
+</div>
+
+<!-- ==================== MY BOOKINGS MODAL ==================== -->
+<div id="bookingsListModal" class="fixed inset-0 bg-black/60 flex items-center justify-center z-[100] hidden p-4">
+    <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[80vh] overflow-y-auto p-8 shadow-2xl modal-enter relative">
+        <button id="closeListModalBtn" class="absolute top-4 right-4 text-gray-500 hover:text-red-600 text-2xl"><i class="fas fa-times-circle"></i></button>
+        <h3 class="text-3xl font-bold text-indigo-900 mb-4"><i class="fas fa-history mr-2"></i>Your Bookings</h3>
+        <div id="bookingsListContainer" class="space-y-3">
+            <!-- Bookings will be injected via JS -->
+        </div>
+        <p id="noBookingsMsg" class="text-gray-500 text-center py-6 hidden">No bookings yet. Book a tour now!</p>
+        <button id="clearAllBookings" class="mt-6 bg-red-100 text-red-700 px-4 py-2 rounded-full hover:bg-red-200 transition"><i class="fas fa-trash-alt mr-1"></i>Clear all bookings</button>
+    </div>
+</div>
+
+<!-- ==================== FOOTER ==================== -->
+<footer class="bg-indigo-900 text-white py-8">
+    <div class="container mx-auto px-5 text-center">
+        <p class="text-lg">© 2026 Yoursite Tours & Travels | Designed with <i class="fas fa-heart text-red-400"></i> using Tailwind & LocalStorage</p>
+        <div class="flex justify-center space-x-5 mt-3 text-2xl">
+            <a href="#" class="hover:text-yellow-300"><i class="fab fa-facebook"></i></a>
+            <a href="#" class="hover:text-yellow-300"><i class="fab fa-instagram"></i></a>
+            <a href="#" class="hover:text-yellow-300"><i class="fab fa-whatsapp"></i></a>
+            <a href="#" class="hover:text-yellow-300"><i class="fab fa-youtube"></i></a>
+        </div>
+    </div>
+</footer>
+
+<!-- ==================== JAVASCRIPT (LOCALSTORAGE BOOKING) ==================== -->
+<script>
+    (function() {
+        // ---------- LOCALSTORAGE KEY ----------
+        const STORAGE_KEY = 'yoursite_bookings';
+
+        // ---------- HELPER: get bookings array ----------
+        function getBookings() {
+            const stored = localStorage.getItem(STORAGE_KEY);
+            return stored ? JSON.parse(stored) : [];
+        }
+
+        // ---------- HELPER: save bookings ----------
+        function saveBookings(bookings) {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(bookings));
+        }
+
+        // ---------- ADD BOOKING ----------
+        function addBooking(bookingData) {
+            const bookings = getBookings();
+            // add timestamp and unique id
+            const newBooking = {
+                id: Date.now() + Math.floor(Math.random()*1000),
+                ...bookingData,
+                bookedOn: new Date().toLocaleString()
+            };
+            bookings.push(newBooking);
+            saveBookings(bookings);
+            return newBooking;
+        }
+
+        // ---------- DELETE ALL BOOKINGS (optional) ----------
+        window.clearAllBookings = function() {
+            if(confirm('Delete all your bookings?')) {
+                localStorage.removeItem(STORAGE_KEY);
+                alert('All bookings cleared.');
+                // if modal open, refresh
+                if (!document.getElementById('bookingsListModal').classList.contains('hidden')) {
+                    renderBookingsList();
+                }
+            }
+        };
+
+        // ---------- RENDER BOOKING LIST IN MODAL ----------
+        window.renderBookingsList = function() {
+            const bookings = getBookings();
+            const container = document.getElementById('bookingsListContainer');
+            const noMsg = document.getElementById('noBookingsMsg');
+            if (bookings.length === 0) {
+                container.innerHTML = '';
+                noMsg.classList.remove('hidden');
+                return;
+            }
+            noMsg.classList.add('hidden');
+            let html = '';
+            bookings.sort((a,b) => b.id - a.id); // newest first
+            bookings.forEach(b => {
+                html += `
+                    <div class="border border-indigo-100 bg-indigo-50 p-4 rounded-xl shadow-sm">
+                        <div class="flex justify-between items-start">
+                            <h4 class="font-bold text-lg text-indigo-800">${b.packageName || 'Package'}</h4>
+                            <span class="bg-green-200 text-green-800 px-2 py-1 rounded-full text-xs">${b.travelers} traveler(s)</span>
+                        </div>
+                        <p class="text-sm text-gray-600 mt-1"><i class="fas fa-user mr-1"></i>${b.fullName} | ${b.email} | ${b.phone}</p>
+                        <p class="text-sm text-gray-600"><i class="fas fa-calendar-alt mr-1"></i>Travel: ${b.travelDate} | <i class="fas fa-tag mr-1"></i> ₹${b.price}</p>
+                        ${b.specialRequest ? `<p class="text-xs italic text-gray-500">✱ ${b.specialRequest}</p>` : ''}
+                        <p class="text-xs text-gray-400 mt-2">Booked: ${b.bookedOn}</p>
+                    </div>
+                `;
+            });
+            container.innerHTML = html;
+        };
+
+        // ---------- MODAL CONTROL ----------
+        const modal = document.getElementById('bookingModal');
+        const closeModalBtn = document.getElementById('closeModalBtn');
+        const packageNameSpan = document.getElementById('selectedPackageName');
+        const packagePriceSpan = document.getElementById('selectedPackagePrice');
+        const bookingPackageName = document.getElementById('bookingPackageName');
+        const bookingPackagePrice = document.getElementById('bookingPackagePrice');
+        const bookingForm = document.getElementById('bookingForm');
+        const bookingFeedback = document.getElementById('bookingFeedback');
+
+        // open modal when any "book now" clicked
+        document.querySelectorAll('.book-now-btn').forEach(btn => {
+            btn.addEventListener('click', function(e) { 
+            
+                const packageCard = this.closest('[data-package]');
+                if (!packageCard) return;
+                const pkgName = packageCard.dataset.package;
+                const pkgPrice = packageCard.dataset.price;
+                packageNameSpan.innerText = pkgName;
+                packagePriceSpan.innerText = pkgPrice;
+                bookingPackageName.value = pkgName;
+                bookingPackagePrice.value = pkgPrice;
+
+                // set min date to today
+                const today = new Date().toISOString().split('T')[0];
+                document.getElementById('travelDate').min = today;
+
+                modal.classList.remove('hidden');
+            });
+        });
+
+        closeModalBtn.addEventListener('click', () => {
+            modal.classList.add('hidden');
+            bookingForm.reset();
+            bookingFeedback.innerText = '';
+        });
+
+        // close modal if click outside (optional)
+        modal.addEventListener('click', function(e) {
+            if (e.target === modal) {
+                modal.classList.add('hidden');
+                bookingForm.reset();
+            }
+        });
+
+        // ---------- BOOKING FORM SUBMIT (save to localStorage) ----------
+        bookingForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            // validation
+            const fullName = document.getElementById('fullName').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const phone = document.getElementById('phone').value.trim();
+            const travelDate = document.getElementById('travelDate').value;
+            const travelers = document.getElementById('travelers').value;
+            const specialRequest = document.getElementById('specialRequest').value.trim();
+            const packageName = document.getElementById('bookingPackageName').value;
+            const price = document.getElementById('bookingPackagePrice').value;
+
+            if (!fullName || !email || !phone || !travelDate || !travelers) {
+                bookingFeedback.innerText = '❌ All fields marked * are required';
+                bookingFeedback.classList.add('text-red-600');
+                return;
+            }
+            if (!email.includes('@') || !email.includes('.')) {
+                bookingFeedback.innerText = '❌ Valid email required';
+                bookingFeedback.classList.add('text-red-600');
+                return;
+            }
+            if (phone.length < 10) {
+                bookingFeedback.innerText = '❌ Enter valid phone number';
+                bookingFeedback.classList.add('text-red-600');
+                return;
+            }
+
+            // save to local storage
+            const newBooking = addBooking({
+                packageName,
+                price,
+                fullName,
+                email,
+                phone,
+                travelDate,
+                travelers,
+                specialRequest: specialRequest || ''
+            });
+
+            bookingFeedback.innerText = '✅ Booking confirmed! Saved to local storage.';
+            bookingFeedback.classList.remove('text-red-600');
+            bookingFeedback.classList.add('text-green-600');
+
+            // clear form after short delay and close modal
+            setTimeout(() => {
+                modal.classList.add('hidden');
+                bookingForm.reset();
+                bookingFeedback.innerText = '';
+            }, 1500);
+        });
+
+        // ---------- MY BOOKINGS MODAL ----------
+        const myBookingsBtn = document.getElementById('myBookingsBtn');
+        const listModal = document.getElementById('bookingsListModal');
+        const closeListBtn = document.getElementById('closeListModalBtn');
+
+        myBookingsBtn.addEventListener('click', function() {
+            renderBookingsList();
+            listModal.classList.remove('hidden');
+        });
+
+        closeListBtn.addEventListener('click', () => listModal.classList.add('hidden'));
+        listModal.addEventListener('click', (e) => {
+            if (e.target === listModal) listModal.classList.add('hidden');
+        });
+
+        // clear all bookings button
+        document.getElementById('clearAllBookings').addEventListener('click', function() {
+            if (confirm('Delete all your bookings?')) {
+                localStorage.removeItem(STORAGE_KEY);
+                renderBookingsList(); // will show empty message
+            }
+        });
+
+        // ---------- CONTACT FORM (simple) ----------
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const name = document.getElementById('contactName').value.trim();
+            const email = document.getElementById('contactEmail').value.trim();
+            const msg = document.getElementById('contactMsg').value.trim();
+            const fb = document.getElementById('contactFeedback');
+            if (!name || !email || !msg) {
+                fb.innerHTML = '<span class="text-red-600">All fields required</span>';
+                return;
+            }
+            fb.innerHTML = '<span class="text-green-600">Thanks! We\'ll get back soon.</span>';
+            this.reset();
+        });
+
+        // nav highlight (optional)
+        window.addEventListener('scroll', function() { /* keep if needed */ });
+    })();
+</script>
+<!-- onerror fallback for any missing images -->
+</body>
+</html>
+
+
+
+
